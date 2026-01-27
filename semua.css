@@ -1,0 +1,452 @@
+/* Reset dasar untuk tampilan bersih */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Font monospaced untuk tampilan programmer */
+body {
+    font-family: 'Courier New', Monaco, monospace;
+    background-color: #282a36; /* Background lebih terang untuk readability */
+    color: #f8f8f2; /* Text terang tapi tidak terlalu putih */
+    line-height: 1.6;
+    font-size: 16px;
+    overflow-x: hidden; /* Hindari scroll horizontal */
+}
+
+/* Header styling */
+header {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #44475a, #6272a4); /* Gradient untuk efek modern */
+    border-bottom: 3px solid #50fa7b; /* Border hijau untuk highlight */
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    font-size: 3em;
+    color: #50fa7b; /* Hijau terang untuk judul */
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+header p {
+    font-size: 1.3em;
+    color: #f1fa8c; /* Kuning terang untuk subtext */
+}
+
+/* Container utama */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+/* Hero section untuk index.html */
+.hero {
+    background: linear-gradient(135deg, #282a36 0%, #44475a 50%, #6272a4 100%); /* Gradient lebih kompleks */
+    padding: 60px 30px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    border: 2px solid #50fa7b;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('engsatu.jpg') no-repeat center center / cover; /* Gambar background jika ada */
+    opacity: 0.1; /* Transparan agar teks terlihat */
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeIn 1.5s ease-in-out; /* Animasi fade-in */
+}
+
+.hero h1 {
+    font-size: 4em;
+    color: #50fa7b;
+    margin-bottom: 25px;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    animation: slideInFromTop 1s ease-out;
+}
+
+.hero h1 span {
+    color: #ff79c6; /* Pink untuk highlight */
+}
+
+.hero p {
+    font-size: 1.4em;
+    margin-bottom: 40px;
+    color: #f1fa8c;
+}
+
+.button {
+    background: linear-gradient(135deg, #50fa7b, #6272a4);
+    color: #282a36;
+    padding: 18px 35px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.3em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    animation: slideInFromBottom 1s ease-out 0.5s both;
+}
+
+.button:hover {
+    background: linear-gradient(135deg, #6272a4, #50fa7b);
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Card styling untuk konten seperti article, tense, dll. */
+.card {
+    background: linear-gradient(135deg, #44475a, #6272a4);
+    border: 2px solid #50fa7b;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    border-color: #ff79c6;
+}
+
+.card h3 {
+    color: #50fa7b;
+    margin-bottom: 20px;
+    font-size: 1.6em;
+    text-align: center;
+}
+
+.card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #282a36;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.card table td {
+    padding: 12px;
+    border: 1px solid #6272a4;
+    color: #f8f8f2;
+    text-align: left;
+}
+
+.card table td:first-child {
+    font-weight: bold;
+    color: #ff79c6; /* Highlight kolom pertama */
+    background-color: #44475a;
+}
+
+/* Grid kategori untuk grammar.html dan mainpage.html */
+.categories {
+    padding: 30px 20px;
+}
+
+.categories h2 {
+    text-align: center;
+    font-size: 2.8em;
+    color: #50fa7b;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.categories h2 span {
+    color: #ff79c6;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.category-card {
+    background: linear-gradient(135deg, #44475a, #6272a4);
+    border: 2px solid #50fa7b;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    text-decoration: none;
+    color: #f8f8f2;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.category-card:hover {
+    background: linear-gradient(135deg, #6272a4, #50fa7b);
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    border-color: #ff79c6;
+}
+
+.category-card img {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.category-card h3 {
+    color: #50fa7b;
+    margin-bottom: 10px;
+}
+
+.category-card p {
+    color: #f1fa8c;
+    font-size: 1.1em;
+}
+
+/* Vocabulary list untuk kosakata.html */
+.vocabulary-list {
+    margin-bottom: 50px;
+}
+
+.vocabulary-list h3 {
+    color: #ff79c6;
+    margin-bottom: 20px;
+    font-size: 2em;
+    text-align: center;
+}
+
+.vocabulary-list table {
+    background-color: #44475a;
+    border: 2px solid #50fa7b;
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.vocabulary-list table tr:nth-child(even) {
+    background-color: #6272a4; /* Alternating rows lebih jelas */
+}
+
+.vocabulary-list table td {
+    padding: 15px;
+    border: 1px solid #6272a4;
+    color: #f8f8f2;
+}
+
+/* Button wrapper untuk navigasi */
+.button-wrapper {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.next-button, .submit-button, .top-button {
+    background: linear-gradient(135deg, #50fa7b, #6272a4);
+    color: #282a36;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0 15px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.next-button:hover, .submit-button:hover, .top-button:hover {
+    background: linear-gradient(135deg, #6272a4, #50fa7b);
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Form styling untuk latihan */
+form tr {
+    display: block;
+    margin-bottom: 25px;
+    background-color: #44475a;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #50fa7b;
+}
+
+form h3 {
+    color: #50fa7b;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+form td {
+    display: block;
+    margin-bottom: 8px;
+    color: #f8f8f2;
+}
+
+form input[type="checkbox"], form input[type="radio"] {
+    margin-right: 12px;
+    transform: scale(1.2); /* Lebih besar untuk mudah klik */
+}
+
+/* Responsif: Tablet */
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        padding: 20px;
+    }
+    .hero h1 {
+        font-size: 2.8em;
+    }
+    .categories h2 {
+        font-size: 2.3em;
+    }
+    .category-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+/* Responsif: Mobile */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+    .container {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    .hero {
+        padding: 40px 20px;
+    }
+    .hero h1 {
+        font-size: 2.2em;
+    }
+    .card {
+        padding: 20px;
+    }
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+    .button-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .next-button, .submit-button, .top-button {
+        width: 100%;
+        margin: 0;
+    }
+    .vocabulary-list table {
+        font-size: 12px;
+    }
+    .vocabulary-list table td {
+        padding: 10px;
+    }
+}
+
+/* Responsif: Small Mobile */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 2.2em;
+    }
+    .hero p {
+        font-size: 1.1em;
+    }
+    .card h3 {
+        font-size: 1.3em;
+    }
+    .categories h2 {
+        font-size: 2em;
+    }
+    .vocabulary-list h3 {
+        font-size: 1.6em;
+    }
+}
+
+/* --- CSS Khusus untuk Index.html --- */
+/* Hero section penuh layar untuk index.html */
+.hero {
+    min-height: 100vh; /* Penuh tinggi layar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animasi untuk hero */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes slideInFromTop {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideInFromBottom {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Section preview untuk index.html */
+.preview-section {
+    padding: 60px 20px;
+    background-color: #2d2d2d;
+    text-align: center;
+}
+
+.preview-section h2 {
+    color: #50fa7b;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.preview-card {
+    background: linear-gradient(135deg, #44475a, #6272a4);
+    border: 2px solid #50fa7b;
+    border-radius: 12px;
+    padding: 30px;
+    transition: transform 0.3s ease;
+}
+
+.preview-card:hover {
+    transform: translateY(-10px);
+}
+
+.preview-card h3 {
+    color: #50fa7b;
+    margin-bottom: 15px;
+}
+
+.preview-card p {
+    color: #f1fa8c;
+}
